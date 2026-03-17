@@ -1,0 +1,71 @@
+body {
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background-color: #c0c9d7;
+    direction: rtl;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #000000;
+}
+
+#contact-form {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    display: inline-block;
+    border: 1px solid #ccc;
+    margin-bottom: 30px;
+}
+
+input {
+    margin: 5px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+input[type="submit"] {
+    background-color: #000000;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+input[type="submit"]:hover {
+    background-color: #606469;
+}
+
+#contacts {
+    max-width: 400px;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+#contacts div {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#contacts div:last-child {
+    border-bottom: none;
+}
+
+.contact-name {
+    color: #c0c9d7;
+    font-weight: bold;
+}
+
+select {
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}

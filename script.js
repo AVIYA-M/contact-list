@@ -15,17 +15,11 @@ telInput.onkeydown = function(event) {
 form.onsubmit = function(event) {
     event.preventDefault();
 
-    const nameValue = nameInput.value;
-    const telValue = telInput.value;
-
-    if (nameValue !== "" && telValue !== "") {
-        addContact(nameValue, telValue);
-
+    if (nameInput.value !== "" && telInput.value !== "") {
+        addContact(nameInput.value, telInput.value);
         nameInput.value = "";
         telInput.value = "";
         render(contactsContainer);
-
-        console.log(getContacts());
     }
 }
 

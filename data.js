@@ -1,15 +1,16 @@
 const contacts = [
-    { id: 1, name: "Israel Israeli", tel: "050-1234567" },
-    { id: 2, name: "Noa Cohen", tel: "052-7654321" },
-    { id: 3, name: "David Levi", tel: "054-9876543" },
-    { id: 4, name: "Maya Avraham", tel: "053-1112223" }
+    { id: 1, name: "Israel Israeli", tel: "050-1234567", category: "" },
+    { id: 2, name: "Noa Cohen", tel: "052-7654321", category: "" },
+    { id: 3, name: "David Levi", tel: "054-9876543", category: "" },
+    { id: 4, name: "Maya Avraham", tel: "053-1112223", category: "" }
 ];
 
 export function addContact(name, tel) {
     const newContact = {
         id: Date.now(), 
         name: name,
-        tel: tel
+        tel: tel,
+        category: ""
     };
     contacts.push(newContact);
 }
@@ -19,14 +20,40 @@ export function getContacts() {
 }
 
 export function render(container) {
-    
+    if (!container) return; 
     container.innerHTML = ""; 
 
     contacts.forEach(contact => {
         const contactDiv = document.createElement('div');
-        contactDiv.style.padding = "5px";
+        contactDiv.style.margin = "10px 0";
         contactDiv.style.borderBottom = "1px solid #eee";
-        contactDiv.innerHTML = `<span>${contact.name} - ${contact.tel}</span>`;
+
+        const info = document.createElement('span');
+
+        info.innerHTML = `
+                        <strong>${contact.category}</strong> 
+                        <label class="contact-name">${contact.name}</label> 
+                        ${contact.tel} 
+                        `;
+        
+        const select = document.createElement('select');
+        select.innerHTML = `
+            <option value="">בחר קטגוריה</option>
+            <option value="🏠">משפחה</option>
+            <option value="🧑‍🤝‍🧑">חברים</option>
+            <option value="💻">עבודה</option>
+        `;
+
+        select.value = contact.category;
+
+        select.onchange = () => {
+            contact.category = select.value;
+            console.log("המערך המעודכן:", contacts);
+            render(container);
+        };
+
+        contactDiv.appendChild(info);
+        contactDiv.appendChild(select);
         container.appendChild(contactDiv);
     });
 }
