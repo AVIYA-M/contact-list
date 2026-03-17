@@ -1,42 +1,32 @@
-const contacts = [
-    { name: "Israel Israeli", tel: "050-1234567" },
-    { name: "Noa Cohen", tel: "052-7654321" },
-    { name: "David Levi", tel: "054-9876543" },
-    { name: "Maya Avraham", tel: "053-1112223" }
-];
-
+import { addContact, getContacts, render } from './data.js';
 
 const nameInput = document.getElementById('name');
 const telInput = document.getElementById('tel');
 const form = document.getElementById('contact-form');
+const contactsContainer = document.getElementById('contacts');
 
-
-telInput.onkeydown=function(event){
-
-  const char=event.key;
-  if((char<'0'||char>'9')&&char!='-'&&char!='Backspace')  {
-    event.preventDefault();
-  }
-
+telInput.onkeydown = function(event) {
+    const char = event.key;
+    if ((char < '0' || char > '9') && char != '-' && char != 'Backspace') {
+        event.preventDefault();
+    }
 }
 
-
-
-const nameValue = nameInput.value;
-const telValue = telInput.value;
 form.onsubmit = function(event) {
-  
-    if (nameValue !== "" && telValue !== "") {
-        const newContact = {
-            name: nameValue,
-            tel: telValue
-        };
+    event.preventDefault();
 
-        contacts.push(newContact);
+    const nameValue = nameInput.value;
+    const telValue = telInput.value;
+
+    if (nameValue !== "" && telValue !== "") {
+        addContact(nameValue, telValue);
 
         nameInput.value = "";
         telInput.value = "";
+        render(contactsContainer);
 
-        console.log(contacts);
+        console.log(getContacts());
     }
-}    
+}
+
+render(contactsContainer);
