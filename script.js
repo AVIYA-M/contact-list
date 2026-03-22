@@ -24,3 +24,18 @@ form.onsubmit = function(event) {
 }
 
 render(contactsContainer);
+
+document.getElementById('btn-print').onclick = () => {
+    window.print();
+};
+
+document.getElementById('btn-clear-storage').onclick = () => {
+    if (confirm("האם אתה בטוח שברצונך למחוק את הנתונים?")) {
+        localStorage.removeItem('contacts'); 
+        location.reload();
+    }
+};
+
+document.getElementById('btn-close').onclick = () => {
+    window.close();
+};

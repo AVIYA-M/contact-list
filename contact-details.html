@@ -4,15 +4,78 @@
     <meta charset="UTF-8">
     <title>פרטי איש קשר</title>
 </head>
+<style>
+body{
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+#details-container {
+    background: white;
+    max-width: 350px;
+    margin: 40px auto;
+    padding: 0; 
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    overflow: hidden; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+#details-container h1 {
+    background-color: #000000;
+    color: white;
+    margin: 0;
+    padding: 30px 10px;
+    font-size: 1.5em;
+}
+
+.details-content {
+    padding: 20px;
+    text-align: right;
+}
+
+.details-content p {
+    margin: 15px 0;
+    color: #444;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.details-content strong {
+    color: #606469;
+    min-width: 80px;
+    display: inline-block;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 15px;
+    background-color: #c0c9d7;
+    color: #000;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 0.9em;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    background-color: #aeb8c6;
+}
+</style>
 <body>
-    <h1 id="contact-name">טוען...</h1>
+          
     <div id="details-container">
+    <h1 id="contact-name">טוען...</h1>
+    
+    <div class="details-content">
         <p><strong>טלפון:</strong> <span id="contact-tel"></span></p>
         <p><strong>קטגוריה:</strong> <span id="contact-category"></span></p>
     </div>
-    
-    <a href="index.html">חזרה לרשימה</a>
+</div>
 
-    <script type="module" src="details.js"></script>
+<a href="index.html" class="back-link">חזרה לרשימה</a>
+<script type="module" src="details.js"></script>
 </body>
 </html>
