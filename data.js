@@ -55,9 +55,9 @@ export function render(container) {
         select.value = contact.category;
 
         select.onchange = () => {
-            contact.category = select.value;
-            console.log("המערך המעודכן:", contacts);
-            render(container);
+           updateCategoryById(contact.id, select.value);
+    
+           render(container); 
         };
         
 
@@ -65,4 +65,16 @@ export function render(container) {
         contactDiv.appendChild(select);
         container.appendChild(contactDiv);
     });
+}
+/**
+ * עדכון קטגוריה לפי מזהה ייחודי ושמירה בזיכרון
+ */
+export function updateCategoryById(id, newCategory) {
+    const contact = cont.find(c => c.id === id);
+    
+    if (contact) {
+        contact.category = newCategory;
+        
+        localStorage.setItem('contacts', JSON.stringify(cont));
+    }
 }
