@@ -32,17 +32,24 @@ export function render(container) {
     container.innerHTML = ""; 
 
     cont.forEach(contact => {
+        
         const contactDiv = document.createElement('div');
         contactDiv.style.margin = "10px 0";
         contactDiv.style.borderBottom = "1px solid #eee";
 
         const info = document.createElement('span');
 
-        info.innerHTML = `
-                        <strong>${contact.category}</strong> 
-                        <label class="contact-name">${contact.name}</label> 
-                        ${contact.tel} 
-                        `;
+        // יצירת הקישור לשם - השתמשתי ב-class שלך כדי שהעיצוב מה-CSS יישמר
+        const nameLink = document.createElement('a');
+        nameLink.href = `contact-details.html?id=${contact.id}`;
+        nameLink.className = "contact-name"; 
+        nameLink.textContent = contact.name;
+        // ביטול הקו התחתון של קישור כדי שלא ייראה שונה מהמקור
+        nameLink.style.textDecoration = "none";
+
+        info.innerHTML = `<strong>${contact.category}</strong> `;
+        info.appendChild(nameLink);
+        info.innerHTML += ` ${contact.tel}`;
         
         const select = document.createElement('select');
         select.innerHTML = `
@@ -56,11 +63,9 @@ export function render(container) {
 
         select.onchange = () => {
            updateCategoryById(contact.id, select.value);
-    
            render(container); 
         };
         
-
         contactDiv.appendChild(info);
         contactDiv.appendChild(select);
         container.appendChild(contactDiv);
