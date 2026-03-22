@@ -4,6 +4,7 @@ const contacts = [
     { id: 3, name: "David Levi", tel: "054-9876543", category: "" },
     { id: 4, name: "Maya Avraham", tel: "053-1112223", category: "" }
 ];
+export let cont = JSON.parse(localStorage.getItem('contacts')) || contacts;
 
 export function addContact(name, tel) {
     const newContact = {
@@ -12,7 +13,10 @@ export function addContact(name, tel) {
         tel: tel,
         category: ""
     };
-    contacts.push(newContact);
+    cont.push(newContact);
+    
+    
+    localStorage.setItem('contacts', JSON.stringify(cont));
 }
 
 export function getContacts() {
@@ -20,10 +24,14 @@ export function getContacts() {
 }
 
 export function render(container) {
-    if (!container) return; 
+    if (!container) return;
+    if (cont.length === 0) {
+        container.innerHTML = "אין אנשי קשר.";
+        return;
+    } 
     container.innerHTML = ""; 
 
-    contacts.forEach(contact => {
+    cont.forEach(contact => {
         const contactDiv = document.createElement('div');
         contactDiv.style.margin = "10px 0";
         contactDiv.style.borderBottom = "1px solid #eee";
@@ -51,6 +59,7 @@ export function render(container) {
             console.log("המערך המעודכן:", contacts);
             render(container);
         };
+        
 
         contactDiv.appendChild(info);
         contactDiv.appendChild(select);
